@@ -27,6 +27,16 @@ Every game starts from a random 63-bit seed, drawn by the server from a cryptogr
    python3 bag.py 799194603089823369 --check game.json
    ```
 
+## Tile names
+
+A tile's name, such as `CCRR.RC+s`, describes it as it lies unturned:
+
+- **Four letters, the edges** in the order north, east, south, west: `C` city, `R` road, `F` field. `CCRR` has city on the north and east edges and road on the south and west.
+- **After the dot, the middle** of the tile: `M` a monastery, `R` a road running through, `V` roads that end in a crossing, `C` a city joining its edges, `F` a field, so cities on the edges stay apart, and `RC` both a road and a city.
+- **`+s`**, a shield on the city.
+
+So `CCRR.RC+s` is a city corner with a shield and a road curving past it, and `CFCF.F` two city caps on opposite edges with field between them. The API's `GET /api/v1/tiles` lists the same names and numbers.
+
 ## How a draw works
 
 - **The bag** holds the 71 tiles of the base game left after the start tile, a city cap with a straight road, is put on the board. `TILES` in `bag.py` lists them in the engine's order.
