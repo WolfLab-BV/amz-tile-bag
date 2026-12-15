@@ -6,7 +6,7 @@ Every game starts from a random 63-bit seed, drawn by the server from a cryptogr
 
 ## Check a game
 
-1. Get the game's seed: paste the game's link into "How tiles are drawn" on [alphameeplezero.com/developers?view=fairplay](https://alphameeplezero.com/developers?view=fairplay), or read `seed` from the game record of the API (`GET /api/v1/games/{id}`). Only finished games have one: the seed of a game in play would give away every tile still to come.
+1. Get the game's seed: paste the game's link into "How tiles are drawn" on [alphameeplezero.com/developers?view=fairplay](https://alphameeplezero.com/developers?view=fairplay), or read `seed` from the game record of the API (`GET /api/v1/games/{id}`). Only a game that is over (finished, resigned, lost on time or abandoned) has one: the seed of a game in play would give away every tile still to come.
 2. Print the bag:
 
    ```
